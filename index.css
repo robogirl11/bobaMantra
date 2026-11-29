@@ -21,50 +21,77 @@
   --background: #fef6e7;
   --text: #443025;
   --highlight: #33444f;
+  --white: #f4f3f3;
 }
 
 /* =========================================
    2. BASE & SCROLL SNAP LAYOUT
    ========================================= */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
 
 ::selection {
   background: var(--highlight);
+  color: var(--white);
 }
 
 html {
-scrollbar-color: #443025 #f7d0d4;
-
-scrollbar-width: auto;
+  scrollbar-color: #443025 #f7d0d4;
+  scrollbar-width: auto;
+  max-width: 100%;
+  overflow-x: hidden;
 }
 
 body {
   margin: 0;
-  font-family: league, sans-serif;
+  width: 100%;
+  max-width: 100%;
+  font-family: 'league', sans-serif;
   overflow-x: hidden;
+  background-color: var(--background);
+}
+
+img,
+svg {
+  max-width: 100%;
+  height: auto;
 }
 
 .scroll-container {
+  width: 100%;
+  max-width: 100%;
   height: 100vh;
+  height: 100dvh; /* Adapts cleanly to mobile browser address bars */
   overflow-y: scroll;
+  overflow-x: hidden; /* Prevents fanned cards or wide elements from leaking sideways */
   scroll-behavior: smooth;
   scroll-snap-type: y mandatory;
 }
 
-section, .footer {
+section,
+.footer {
+  width: 100%;
+  max-width: 100%;
   height: 100vh;
+  height: 100dvh;
   scroll-snap-align: start;
   scroll-snap-stop: always;
   display: flex;
   flex-direction: column;
   justify-content: center;
   align-items: center;
+  overflow-x: hidden;
 }
 
 h1 {
   font-family: 'fancy', serif;
   color: var(--text);
-  font-size: 4rem;
+  font-size: clamp(2.4rem, 7vw, 4rem);
   margin: 0;
+  overflow-wrap: break-word;
 }
 
 /* =========================================
@@ -74,12 +101,11 @@ h1 {
   position: fixed;
   top: 0;
   left: 0;
-  width: 100vw;
+  width: 100%; /* Replaced 100vw to prevent mobile horizontal overflow */
   height: 15vh;
   display: flex;
   align-items: center;
   background: var(--primary);
-  box-sizing: border-box;
   padding: 0.5rem 0;
   box-shadow: 0 10px 15px rgba(0, 0, 0, 0.05);
   z-index: 1000;
@@ -129,8 +155,6 @@ h1 {
 
 .nav-links a:hover {
   color: var(--accent);
-  background-color: none;
-  border: none;
   text-shadow: 0.5px 0 0 currentColor, -0.5px 0 0 currentColor;
 }
 
@@ -180,7 +204,7 @@ label img {
     position: absolute;
     top: 15vh;
     right: 0;
-    width: 50vw;
+    width: min(65vw, 260px);
     background: var(--primary);
     padding: 1.5rem 0;
     box-shadow: 0 10px 15px rgba(0, 0, 0, 0.05);
@@ -210,15 +234,15 @@ label img {
   justify-content: center;
   align-items: center;
   gap: 1.5rem;
-  box-sizing: border-box;
-  padding: 2rem;
+  padding: 2rem 1rem;
   background-color: var(--background);
 }
 
 .header h1 {
   font-family: 'fancy', serif;
   color: var(--text);
-  font-size: 6rem;
+  font-size: clamp(3.2rem, 13vw, 6rem); /* Scales down cleanly on narrow screens */
+  line-height: 1.05;
   text-align: center;
   margin: 0;
 }
@@ -226,14 +250,14 @@ label img {
 .header h3 {
   font-family: 'cursive', cursive;
   color: var(--primary);
-  font-size: 2.5rem;
+  font-size: clamp(1.6rem, 6vw, 2.5rem);
   text-align: center;
   margin: 0;
   text-shadow: 1px 1px 1px var(--text);
 }
 
 /* =========================================
-   5. NEW / COMING SOON SECTION (#new) [PLACEHOLDER]
+   5. NEW / COMING SOON SECTION (#new)
    ========================================= */
 .new {
   width: 100%;
@@ -241,8 +265,7 @@ label img {
   background-color: var(--background);
   color: var(--text);
   text-align: center;
-  padding: 2rem;
-  box-sizing: border-box;
+  padding: 2rem 1.25rem;
   gap: 1.5rem;
 }
 
@@ -252,9 +275,11 @@ label img {
 
 .new p {
   font-family: 'league', sans-serif;
-  font-size: 1.25rem;
-  max-width: 600px;
+  font-size: clamp(1.05rem, 3.5vw, 1.25rem);
+  max-width: min(600px, 100%);
+  overflow-wrap: break-word;
 }
+
 /* =========================================
    6. MENU SECTION (#menu) - FANNED CARD DECK
    ========================================= */
@@ -265,22 +290,22 @@ label img {
   align-items: center;
   text-align: center;
   background-color: var(--background);
-  width: 100vw;
+  width: 100%; /* Replaced 100vw */
   height: 100vh;
-  gap: 0.75rem;
-  box-sizing: border-box;
-  padding: 2rem 1rem;
+  height: 100dvh;
+  gap: 0.65rem;
+  padding: 1.5rem 1rem;
   overflow: hidden;
 }
 
 .menu-overall h3 {
   margin: 0;
   color: var(--text);
-  font-size: 1.25rem;
+  font-size: clamp(1rem, 3.5vw, 1.25rem);
 }
 
 .swipe-hint {
-  margin: 0 0 1rem 0;
+  margin: 0 0 0.75rem 0;
   font-size: 0.95rem;
   color: var(--primary);
   font-weight: 600;
@@ -290,8 +315,9 @@ label img {
 /* Relative wrapper holding fanned cards */
 .card-deck {
   position: relative;
-  width: clamp(270px, 26vw, 330px);
-  height: clamp(350px, 46vh, 420px);
+  width: clamp(230px, 68vw, 330px);
+  height: clamp(300px, 44vh, 420px);
+  max-width: calc(100vw - 4.5rem); /* Leaves room on mobile so fanned edges never overflow */
   margin-top: 0.5rem;
   cursor: grab;
   touch-action: pan-y;
@@ -312,18 +338,16 @@ label img {
   justify-content: center;
   align-items: center;
   text-align: center;
-  padding: 1.5rem;
+  padding: clamp(1rem, 3vw, 1.5rem);
   border-radius: 20px;
   border: 2px solid var(--text);
   background-color: var(--accent);
   box-shadow: 0 14px 28px rgba(68, 48, 37, 0.16);
-  box-sizing: border-box;
   user-select: none;
   transform-origin: bottom center;
   transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.35s ease;
 }
 
-/* Alternate pastel card colors for depth in the fan */
 .food.deck-card:nth-child(3n+2) {
   background-color: var(--secondary);
 }
@@ -335,29 +359,21 @@ label img {
 .food.deck-card h2 {
   font-family: 'cursive', cursive;
   color: var(--text);
-  font-size: clamp(1.9rem, 2.5vw, 2.3rem);
-  margin: 0 0 0.75rem 0;
+  font-size: clamp(1.6rem, 5vw, 2.3rem);
+  margin: 0 0 0.6rem 0;
 }
 
 .food.deck-card h4 {
   font-family: 'league', sans-serif;
   color: var(--text);
-  font-size: clamp(1rem, 1.2vw, 1.15rem);
-  line-height: 1.45;
+  font-size: clamp(0.9rem, 3vw, 1.15rem);
+  line-height: 1.4;
   margin: 0;
   font-weight: 500;
 }
 
-/* Tighter spread on small mobile screens so edges don't clip */
-@media (max-width: 600px) {
-  .card-deck {
-    width: 260px;
-    height: 340px;
-  }
-}
-
 /* =========================================
-   7. CONTACT US SECTION (#contact) [PLACEHOLDER]
+   7. CONTACT US SECTION (#contact)
    ========================================= */
 .contact {
   width: 100%;
@@ -365,8 +381,7 @@ label img {
   background-color: var(--background);
   color: var(--text);
   text-align: center;
-  padding: 2rem;
-  box-sizing: border-box;
+  padding: 2rem 1.25rem;
   gap: 1.5rem;
 }
 
@@ -376,21 +391,21 @@ label img {
 
 .contact p {
   font-family: 'league', sans-serif;
-  font-size: 1.25rem;
-  max-width: 600px;
+  font-size: clamp(1.05rem, 3.5vw, 1.25rem);
+  max-width: min(600px, 100%);
+  overflow-wrap: break-word;
 }
 
 /* =========================================
-   REVIEWS SECTION (#reviews) — FULL-WIDTH RESPONSIVE CAROUSEL
+   8. REVIEWS SECTION (#reviews) — FULL-WIDTH RESPONSIVE CAROUSEL
    ========================================= */
 .reviews-section {
-  width: 100vw;
+  width: 100%; /* Replaced 100vw */
   min-height: 100vh;
   background-color: var(--background);
   color: var(--text);
   text-align: center;
-  padding: clamp(5rem, 12vh, 7rem) 0 clamp(1.5rem, 4vh, 2.5rem); /* Full width (0 left/right), clears fixed navbar */
-  box-sizing: border-box;
+  padding: clamp(5rem, 12vh, 7rem) 0 clamp(1.5rem, 4vh, 2.5rem);
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -400,7 +415,7 @@ label img {
 }
 
 .reviews-section h1 {
-  font-size: clamp(2.5rem, 6vw, 4rem);
+  font-size: clamp(2.2rem, 6vw, 4rem);
   padding: 0 1rem;
 }
 
@@ -419,26 +434,27 @@ label img {
   align-items: stretch;
   gap: clamp(1.25rem, 3vw, 2.25rem);
   width: 100%;
+  max-width: 100%;
   overflow-x: auto;
+  overflow-y: hidden;
   scroll-snap-type: x mandatory;
   scroll-behavior: smooth;
-  /* Side padding keeps first/last notes from touching screen edges and leaves room for tilt/shadow */
   padding: 2rem clamp(1.5rem, 6vw, 4rem);
   box-sizing: border-box;
-  scrollbar-width: none; /* Firefox */
+  scrollbar-width: none;
   -webkit-overflow-scrolling: touch;
 }
 
 .sticky-carousel::-webkit-scrollbar {
-  display: none; /* Chrome, Safari, Edge */
+  display: none;
 }
 
 /* Individual Post-it Note Card */
 .sticky-note {
   position: relative;
-  /* Adapts smoothly from mobile (230px) up to large desktop screens (300px) */
-  flex: 0 0 clamp(230px, 26vw, 300px);
-  min-height: clamp(220px, 32vh, 270px);
+  flex: 0 0 clamp(220px, 68vw, 300px);
+  max-width: calc(100vw - 3rem); /* Guarantees the note never exceeds narrow phone screens */
+  min-height: clamp(210px, 30vh, 270px);
   padding: clamp(1.5rem, 3vh, 2rem) clamp(1.1rem, 2vw, 1.5rem) 1.25rem;
   box-sizing: border-box;
   display: flex;
@@ -451,7 +467,6 @@ label img {
   transition: transform 0.25s ease, box-shadow 0.25s ease;
 }
 
-/* Alternating Brand Pastel Colors & Natural Tilts */
 .sticky-note:nth-child(3n + 1) {
   background-color: var(--primary);
   transform: rotate(-2deg);
@@ -473,7 +488,6 @@ label img {
   z-index: 2;
 }
 
-/* Translucent Tape Strip at Top of Sticky Note */
 .sticky-note .tape {
   position: absolute;
   top: -10px;
@@ -500,6 +514,7 @@ label img {
   line-height: 1.4;
   color: var(--text);
   margin: 0.5rem 0;
+  overflow-wrap: break-word;
 }
 
 .sticky-note span {
@@ -512,6 +527,7 @@ label img {
 .review-btn {
   display: inline-block;
   margin: 0 1rem;
+  max-width: calc(100% - 2rem);
   padding: clamp(0.6rem, 1.5vh, 0.8rem) clamp(1.2rem, 3vw, 1.75rem);
   background-color: var(--white);
   color: var(--text);
@@ -535,7 +551,10 @@ label img {
    9. FOOTER
    ========================================= */
 .footer {
-  height: 1.5rem;
+  width: 100%;
+  height: auto;
+  min-height: 2rem;
+  padding: 0.35rem 1rem;
   scroll-snap-align: end;
   background-color: var(--primary);
   text-align: center;
@@ -543,6 +562,7 @@ label img {
   justify-content: center;
   display: flex;
   color: var(--white);
+  font-size: 0.9rem;
 }
 
 .footer a {
@@ -580,6 +600,15 @@ label img {
   overflow: visible;
 }
 
+@media (max-width: 767px) {
+  .back-to-top {
+    bottom: 1.25rem;
+    right: 1.25rem;
+    width: 3.25rem;
+    height: 3.25rem;
+  }
+}
+
 .back-to-top:hover {
   transform: scale(1.1);
 }
@@ -589,7 +618,6 @@ label img {
   pointer-events: auto;
 }
 
-/* Glossy highlight */
 .bubble-shine {
   position: absolute;
   top: 11px;
@@ -602,7 +630,6 @@ label img {
   pointer-events: none;
 }
 
-/* Outer burst ring */
 .back-to-top::after {
   content: "";
   position: absolute;
@@ -613,7 +640,6 @@ label img {
   pointer-events: none;
 }
 
-/* Active pop state */
 .back-to-top.popping {
   animation: bubblePop 0.45s cubic-bezier(0.16, 1, 0.3, 1) forwards;
   pointer-events: none;
@@ -655,7 +681,6 @@ label img {
   }
 }
 
-/* Burst droplets */
 .droplet {
   position: absolute;
   width: 7px;
