@@ -377,24 +377,80 @@ label img {
    ========================================= */
 .contact {
   width: 100%;
-  min-height: 100vh;
+  min-height: 100dvh;
   background-color: var(--background);
   color: var(--text);
-  text-align: center;
-  padding: 2rem 1.25rem;
-  gap: 1.5rem;
+  padding: clamp(5rem, 12vh, 7rem) clamp(1.5rem, 5vw, 4rem) 2.5rem;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  align-content: flex-start;
+  gap: 2rem;
 }
 
 .contact h1 {
+  width: 100%;
   color: var(--text);
+  text-align: center;
+  margin: 0 0 1rem 0;
 }
 
 .contact p {
+  flex: 1 1 300px;
   font-family: 'league', sans-serif;
   font-size: clamp(1.05rem, 3.5vw, 1.25rem);
-  max-width: min(600px, 100%);
+  text-align: center;
+  max-width: 100%;
+  margin: 0;
   overflow-wrap: break-word;
 }
+
+.map-container {
+  flex: 1 1 320px;
+  max-width: 600px;
+  margin-left: auto;
+  border: 5px solid var(--text);
+  border-radius: 10px;
+  overflow: hidden;
+  display: flex;
+  order: 2; 
+}
+
+.map {
+  width: 100%;
+  height: auto;
+  min-height: 300px;
+  border: none;
+  display: block;
+}
+
+  .contact-info {
+    order: 1;
+    width: 100%;
+    text-align: center;
+  }
+
+/* Mobile adjustments so text and map stack cleanly */
+@media (max-width: 767px) {
+  .contact p {
+    text-align: center;
+  }
+
+  .contact-info {
+    order: 1;
+    width: 100%;
+    text-align: center;
+  }
+
+  .map-container {
+    margin-left: 0;
+    max-width: 100%;
+  }
+}
+
 
 /* =========================================
    8. REVIEWS SECTION (#reviews) — FULL-WIDTH RESPONSIVE CAROUSEL
@@ -561,12 +617,12 @@ label img {
   align-items: center;
   justify-content: center;
   display: flex;
-  color: var(--white);
+  color: var(--text);
   font-size: 0.9rem;
 }
 
 .footer a {
-  color: var(--white);
+  color: var(--text);
   text-decoration: none;
 }
 
